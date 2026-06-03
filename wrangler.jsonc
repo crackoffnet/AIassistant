@@ -1,0 +1,32 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "scorecruit",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-06-02",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"vars": {
+		"APP_ENV": "dev",
+		"APP_NAME": "Scorecruit",
+		"PUBLIC_APP_URL": "http://localhost:3000",
+		"TURNSTILE_SITEKEY": "1x00000000000000000000AA"
+	},
+	// Replace this database_id after running:
+	// npx wrangler d1 create scorecruit-dev-db
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "scorecruit-dev-db",
+			"database_id": "REPLACE_WITH_D1_DATABASE_ID"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "RESUME_BUCKET",
+			"bucket_name": "scorecruit-dev-resumes"
+		}
+	]
+}
