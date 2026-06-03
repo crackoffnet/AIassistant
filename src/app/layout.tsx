@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
 	title: "Scorecruit",
-	description: "Score your resume and match better jobs.",
+	description: "A secure resume scoring and job matching SaaS foundation.",
 };
 
 export default function RootLayout({

@@ -3,6 +3,7 @@
 !.dev.vars.example
 .env
 .env.*
+!.env.example
 .open-next
 .wrangler
 node_modules

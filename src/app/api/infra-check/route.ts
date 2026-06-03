@@ -1,25 +1,13 @@
-import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse } from "next/server";
-import type { CloudflareEnv } from "@/types/cloudflare";
 
-type CloudflareContext = {
-	env?: Partial<CloudflareEnv>;
-};
-
-function getEnv(): Partial<CloudflareEnv> {
-	try {
-		return (getCloudflareContext() as CloudflareContext).env ?? {};
-	} catch {
-		return {};
-	}
-}
+import { getEnvValue, getRequestEnv } from "@/lib/cloudflare";
 
 export async function GET() {
-	const env = getEnv();
+	const env = getRequestEnv();
 	const checks = {
-		dbBinding: Boolean(env.DB),
+		databaseUrlConfigured: Boolean(getEnvValue("DATABASE_URL")),
 		r2Binding: Boolean(env.RESUME_BUCKET),
-		turnstileConfigured: Boolean(env.TURNSTILE_SITEKEY ?? process.env.TURNSTILE_SITEKEY),
+		turnstileConfigured: Boolean(getEnvValue("TURNSTILE_SITEKEY")),
 	};
 
 	return NextResponse.json({
