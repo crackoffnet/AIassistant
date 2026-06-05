@@ -1,0 +1,26 @@
+Dr. Elena Brooks
+New York, NY | elena.brooks@example.edu | elenabrooks.edu
+Research Scientist and Lecturer
+
+Academic Profile
+Researcher focused on human-computer interaction, learning systems, and responsible AI.
+
+Education
+PhD Computer Science | Hudson University | 2021
+MS Information Science | Lakeview Institute | 2016
+
+Research Experience
+Research Scientist | Hudson University Lab | New York, NY | 2021 - Present
+- Designed studies on AI-assisted learning tools with 600 student participants.
+- Published peer-reviewed research on usability, accessibility, and model transparency.
+
+Teaching
+Lecturer | Hudson University | 2018 - Present
+- Taught graduate courses in research methods, data analysis, and human-computer interaction.
+
+Publications
+Brooks, E. and Kim, R. "Transparent Learning Assistants." Journal of Learning Systems, 2024.
+Brooks, E. "Accessible Interfaces for AI Feedback." HCI Review, 2022.
+
+Awards
+Early Career Research Award, Teaching Excellence Award

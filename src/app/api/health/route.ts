@@ -1,12 +1,9 @@
-import { NextResponse } from "next/server";
-
-import { getEnvValue } from "@/lib/cloudflare";
+import { okJson } from "@/lib/http/api-response";
 
 export async function GET() {
-	return NextResponse.json({
-		ok: true,
-		app: getEnvValue("APP_NAME") ?? "Scorecruit",
-		env: getEnvValue("APP_ENV") ?? "dev",
+	return okJson({
+		app: process.env.APP_NAME ?? "Scorecruit",
+		env: process.env.APP_ENV ?? "local",
 		timestamp: new Date().toISOString(),
 	});
 }

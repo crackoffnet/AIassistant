@@ -1,0 +1,23 @@
+Maya Patel
+Austin, TX | maya.patel@example.com | 512-555-0144 | linkedin.com/in/mayapatel
+Senior Product Manager
+
+Profile
+Product manager focused on B2B SaaS growth, roadmap ownership, customer discovery, agile delivery, and measurable product launches.
+
+Skills
+Product strategy, roadmap ownership, agile, scrum, stakeholder management, user stories, product analytics, experimentation, SQL, Tableau, Jira, Confluence, customer segmentation
+
+Experience
+Senior Product Manager | BrightCart Analytics | Austin, TX | 2022 - Present
+- Launched a self-serve onboarding flow that improved activation by 22%.
+- Prioritized roadmap investments using customer interviews, support trends, and revenue impact.
+- Partnered with engineering and design to deliver three major reporting features for enterprise customers.
+
+Product Manager - MarketLoop - 2019 - 2022
+- Managed agile delivery for a CRM integration product used by 4,000 sales users.
+- Increased trial conversion by 16% through experimentation and pricing-page improvements.
+- Built dashboards in Tableau and SQL to track adoption, retention, and launch outcomes.
+
+Education
+MBA | Product Innovation | Hill Country University

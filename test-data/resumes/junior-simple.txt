@@ -1,0 +1,17 @@
+Taylor Chen
+Boston, MA | taylor.chen@example.com | 617-555-0110 | github.com/taylorchen
+Junior Software Developer
+
+Objective
+Entry-level developer seeking a software engineering role using JavaScript, TypeScript, React, and SQL.
+
+Skills
+JavaScript, TypeScript, React, SQL, GitHub Actions, Excel
+
+Experience
+Software Engineering Intern | Civic Apps Lab | June 2025 - August 2025
+- Built reusable React components for an internal volunteer scheduling tool.
+- Wrote SQL queries to summarize weekly usage metrics.
+
+Education
+BS Computer Science | Bay State University | 2026

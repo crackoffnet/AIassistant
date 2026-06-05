@@ -1,0 +1,34 @@
+Alex Morgan
+Seattle, WA | alex.morgan@example.com | +1 206 555 0188 | linkedin.com/in/alexmorgan | github.com/alexmorgan
+Senior Platform Engineering Leader
+
+Professional Summary
+Senior platform engineer with experience leading cloud infrastructure, Kubernetes platforms, security automation, and developer productivity programs.
+
+Core Skills
+Cloud and Platform: AWS, Azure, GCP, Kubernetes, EKS, AKS, Terraform, Helm, GitOps, Argo CD, Linux, Bash
+Security and Reliability: DevSecOps, IAM, Vault, container security, SAST, incident response, SOC 2, Prometheus, Grafana, Datadog
+Leadership: mentoring, roadmap ownership, stakeholder communication, agile delivery
+
+Highlights
+- Built a multi-cluster Kubernetes platform supporting 150 services with 99.95% uptime.
+- Reduced environment provisioning time by 65% using reusable Terraform modules.
+- Improved incident response by defining SLOs and dashboards for customer-facing systems.
+
+Professional Experience
+Senior Platform Engineering Manager | Northlake Systems | Seattle, WA | March 2021 - Present
+- Led a team of 9 engineers responsible for cloud infrastructure and internal developer platforms.
+- Migrated legacy workloads to Kubernetes and reduced release failures by 30%.
+- Implemented GitOps workflows with Argo CD and Helm across production environments.
+- Partnered with security teams to add SAST, image scanning, and IAM guardrails.
+
+Lead DevOps Engineer - Blue Harbor Software - January 2018 - February 2021
+- Automated AWS infrastructure with Terraform and reduced manual change work by 50%.
+- Built observability standards with Prometheus, Grafana, and Datadog.
+- Mentored engineers on incident response, deployment practices, and platform reliability.
+
+Certifications
+AWS Certified Solutions Architect - Professional, Certified Kubernetes Administrator (CKA), HashiCorp Terraform Associate
+
+Education
+BS Computer Science | Cascadia State University

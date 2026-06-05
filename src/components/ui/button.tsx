@@ -1,30 +1,47 @@
 import Link from "next/link";
-import type { AnchorHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/cn";
 
-type ButtonLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
-	children: ReactNode;
-	href: string;
-	variant?: "primary" | "secondary" | "ghost";
-};
+const buttonVariants = cva(
+	"inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f766e] disabled:pointer-events-none disabled:opacity-60",
+	{
+		variants: {
+			variant: {
+				default: "bg-[#10251f] text-white shadow-sm hover:bg-[#173a31]",
+				secondary: "border border-[#ccd8d1] bg-white text-[#14231d] hover:border-[#6b8175] hover:bg-[#f5f8f5]",
+				ghost: "text-[#14231d] hover:bg-[#eaf1ed]",
+				accent: "bg-[#d7ff7a] text-[#172014] hover:bg-[#c9f25f]",
+			},
+			size: {
+				default: "h-11 px-5",
+				sm: "h-9 px-3",
+				icon: "h-10 w-10 px-0",
+			},
+		},
+		defaultVariants: {
+			variant: "default",
+			size: "default",
+		},
+	},
+);
 
-const variants = {
-	primary: "bg-[#153a2a] text-white hover:bg-[#0f2a1f]",
-	secondary: "border border-[#c6d2ca] bg-white text-[#153a2a] hover:border-[#153a2a]",
-	ghost: "text-[#153a2a] hover:bg-[#edf3ef]",
-};
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & VariantProps<typeof buttonVariants>;
 
-export function ButtonLink({ children, className, variant = "primary", ...props }: ButtonLinkProps) {
+export function Button({ className, variant, size, ...props }: ButtonProps) {
+	return <button className={cn(buttonVariants({ variant, size }), className)} {...props} />;
+}
+
+type ButtonLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> &
+	VariantProps<typeof buttonVariants> & {
+		children: ReactNode;
+		href: string;
+	};
+
+export function ButtonLink({ children, className, variant, size, ...props }: ButtonLinkProps) {
 	return (
-		<Link
-			className={cn(
-				"inline-flex h-11 items-center justify-center rounded-md px-5 text-sm font-semibold transition",
-				variants[variant],
-				className,
-			)}
-			{...props}
-		>
+		<Link className={cn(buttonVariants({ variant, size }), className)} {...props}>
 			{children}
 		</Link>
 	);

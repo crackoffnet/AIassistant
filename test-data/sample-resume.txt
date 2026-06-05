@@ -1,0 +1,24 @@
+Jordan Rivera
+jordan.rivera@example.com | (555) 310-2244 | linkedin.com/in/jordanrivera | github.com/jordanrivera
+
+Summary
+Product analyst with 5 years of experience turning customer, revenue, and product data into measurable growth decisions.
+
+Skills
+SQL, Python, Tableau, Looker, experimentation, cohort analysis, customer segmentation, stakeholder communication, React basics
+
+Experience
+Senior Product Analyst, Northstar Apps
+2022 - Present
+- Improved onboarding activation by 18% by identifying drop-off patterns and partnering with design on a simplified first-run flow.
+- Reduced weekly reporting time by 35% by migrating manual spreadsheet reporting into automated SQL and Looker dashboards.
+- Increased experiment readout speed by 2x by creating reusable analysis templates for product managers.
+
+Data Analyst, BrightCart
+2019 - 2022
+- Built customer retention dashboards used by sales and lifecycle teams to prioritize expansion campaigns.
+- Analyzed support and product usage data to identify three high-impact feature gaps for the roadmap.
+- Saved 12 hours per month by automating recurring CSV cleanup with Python scripts.
+
+Education
+BS Business Analytics, State University

@@ -1,0 +1,21 @@
+Priya Nair
+San Francisco, CA | priya.nair@example.com | linkedin.com/in/priyanair | priyanair.dev
+
+Skills
+Python, SQL, Snowflake, BigQuery, Tableau, Looker, experimentation, analytics
+
+Experience
+Data Analytics Lead | MetricWorks | 2021 - Present
+
+Education
+MS Data Science | Pacific Institute
+
+Summary
+Analytics lead partnering with product, marketing, and finance teams to turn data into decisions.
+
+- Built executive dashboards for revenue, retention, and product adoption.
+- Reduced weekly reporting time by 40% through automated SQL models.
+- Led experimentation readouts for onboarding and pricing initiatives.
+
+Certifications
+Google Analytics Certification, Tableau Desktop Specialist

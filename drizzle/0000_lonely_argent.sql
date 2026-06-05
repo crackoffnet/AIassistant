@@ -1,5 +1,5 @@
-CREATE TYPE "public"."application_status" AS ENUM('saved', 'applied', 'interviewing', 'offer', 'rejected', 'archived');--> statement-breakpoint
-CREATE TYPE "public"."resume_status" AS ENUM('uploaded', 'processing', 'scored', 'failed');--> statement-breakpoint
+CREATE TYPE "public"."application_status" AS ENUM('saved', 'applied', 'interview', 'rejected', 'offer');--> statement-breakpoint
+CREATE TYPE "public"."resume_status" AS ENUM('uploaded', 'parsed', 'analyzed', 'error');--> statement-breakpoint
 CREATE TABLE "applications" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"user_id" uuid,
@@ -24,13 +24,14 @@ CREATE TABLE "job_matches" (
 	"user_id" uuid,
 	"job_search_id" uuid,
 	"job_title" text NOT NULL,
-	"company" text,
-	"location" text,
-	"apply_url" text,
-	"source" text,
-	"match_score" integer,
-	"match_reasons_json" jsonb,
-	"missing_skills_json" jsonb,
+	"company" text NOT NULL,
+	"location" text NOT NULL,
+	"apply_url" text NOT NULL,
+	"source" text NOT NULL,
+	"description" text,
+	"match_score" integer NOT NULL,
+	"match_reasons_json" jsonb NOT NULL,
+	"missing_skills_json" jsonb NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
@@ -47,12 +48,15 @@ CREATE TABLE "job_searches" (
 CREATE TABLE "resume_scores" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"resume_id" uuid NOT NULL,
-	"overall_score" integer,
-	"ats_score" integer,
-	"clarity_score" integer,
-	"keyword_score" integer,
-	"experience_score" integer,
-	"recommendations_json" jsonb,
+	"overall_score" integer NOT NULL,
+	"ats_score" integer NOT NULL,
+	"clarity_score" integer NOT NULL,
+	"keyword_score" integer NOT NULL,
+	"experience_score" integer NOT NULL,
+	"formatting_score" integer NOT NULL,
+	"recommendations_json" jsonb NOT NULL,
+	"strengths_json" jsonb NOT NULL,
+	"issues_json" jsonb NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
@@ -60,9 +64,9 @@ CREATE TABLE "resumes" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"user_id" uuid,
 	"original_filename" text NOT NULL,
-	"content_type" text NOT NULL,
+	"storage_key" text NOT NULL,
+	"mime_type" text NOT NULL,
 	"size_bytes" integer NOT NULL,
-	"r2_key" text NOT NULL,
 	"parsed_text" text,
 	"status" "resume_status" DEFAULT 'uploaded' NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL
@@ -79,8 +83,8 @@ CREATE TABLE "sessions" (
 CREATE TABLE "usage_events" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"user_id" uuid,
-	"event_name" text NOT NULL,
-	"quantity" integer DEFAULT 1 NOT NULL,
+	"event_type" text NOT NULL,
+	"units" integer DEFAULT 1 NOT NULL,
 	"metadata_json" jsonb,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL
 );
@@ -89,6 +93,8 @@ CREATE TABLE "users" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"email" text NOT NULL,
 	"name" text,
+	"password_hash" text,
+	"email_verified" boolean DEFAULT false NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
@@ -115,5 +121,5 @@ CREATE INDEX "resumes_user_idx" ON "resumes" USING btree ("user_id");--> stateme
 CREATE UNIQUE INDEX "sessions_token_hash_idx" ON "sessions" USING btree ("token_hash");--> statement-breakpoint
 CREATE INDEX "sessions_user_idx" ON "sessions" USING btree ("user_id");--> statement-breakpoint
 CREATE INDEX "usage_events_user_idx" ON "usage_events" USING btree ("user_id");--> statement-breakpoint
-CREATE INDEX "usage_events_event_idx" ON "usage_events" USING btree ("event_name");--> statement-breakpoint
+CREATE INDEX "usage_events_event_idx" ON "usage_events" USING btree ("event_type");--> statement-breakpoint
 CREATE UNIQUE INDEX "users_email_idx" ON "users" USING btree ("email");
